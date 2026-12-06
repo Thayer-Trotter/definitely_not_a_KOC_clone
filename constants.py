@@ -54,7 +54,7 @@ SPY_TOOLS = {
     "TBD9": (0, 5120),
     "TBD10": (0, 10240),
 }
-SEIGE_WEAPONS = {
+SIEGE_WEAPONS = {
     1: "catapults",
     2: "ballista",
     3: "battering_ram",
