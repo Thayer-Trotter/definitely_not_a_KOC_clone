@@ -1,14 +1,34 @@
 from player import Player
 from store import Store
+import pygame
+import pygame.freetype
 
 def main():
-    new_player = Player("Zembia")
-    my_store = Store()
-    print(new_player.current_gold)
-    print(new_player.all_equipment.equipment_list["weapons"]["sword"])
-    result = my_store.purchase_item(new_player, "sword", 20)
-    print(new_player.all_equipment["weapons"]["sword"])
-    print(new_player.current_gold)
+    #setup pygame screen
+    pygame.init()
+    screen = pygame.display.set_mode((1280, 720))
+    clock = pygame.time.Clock()
+    running = True
+    pygame.time.set_timer(42, 5000)
+    income_tick = pygame.event.Event(42)
+    pygame.mouse.set_cursor(*pygame.cursors.arrow)
+    pygame.mouse.set_visible(True)
+    
+
+    while running:
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT or event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
+                running = False
+            if event.type == 42:
+                #TODO Setup
+                print("time for player income")
+
+        screen.fill("black")
+
+        pygame.display.flip()
+        clock.tick(60)
+
+    pygame.quit()
 
 if __name__ == "__main__":
     main()

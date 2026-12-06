@@ -4,7 +4,7 @@ from upgrades import Upgrades
 
 class Store():
     def __init__(self):
-        self.Upgrades = Upgrades{}
+        self.Upgrades = Upgrades()
         self.item_list = Equipment()
 
     def purchase_item(self, purchaser, item_name: str, qty: int) -> int:

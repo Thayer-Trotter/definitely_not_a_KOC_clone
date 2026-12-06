@@ -1,4 +1,5 @@
 WEAPON_LIST = {
+    #key, (qty, value)
     "sword": (0, 5),
     "mace": (0, 10),
     "lance": (0, 20),
@@ -13,6 +14,7 @@ WEAPON_LIST = {
     "behemoth_spear": (0, 10240),
 }
 ARMOR_LIST = {
+    #key, (qty, value)
     "bracers": (0, 5),
     "leather_armor": (0, 10),
     "chainmail": (0, 20),
@@ -27,6 +29,7 @@ ARMOR_LIST = {
     "phasewalker": (0, 10240),
 }
 SENTRY_TOOLS = {
+    #key, (qty, value)
     "torch": (0, 5),
     "tripwire": (0, 10),
     "TBD1": (0, 20),
@@ -41,6 +44,7 @@ SENTRY_TOOLS = {
     "TBD10": (0, 10240),
 }
 SPY_TOOLS = {
+    #key, (qty, value)
     "mask": (0, 5),
     "cloak": (0, 10),
     "TBD1": (0, 20),
@@ -55,6 +59,7 @@ SPY_TOOLS = {
     "TBD10": (0, 10240),
 }
 SIEGE_WEAPONS = {
+    #key: Name
     1: "catapults",
     2: "ballista",
     3: "battering_ram",
@@ -62,11 +67,11 @@ SIEGE_WEAPONS = {
     5: ""
 }
 FORTIFICATIONS = {
-
+    #key: Name
 }
 SENTRY_TRAINING = {
-
+    #key: Name
 }
 SPY_TRAINING = {
-
+    #key: Name
 }

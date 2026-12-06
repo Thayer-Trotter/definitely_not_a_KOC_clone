@@ -10,8 +10,8 @@ class Player():
         self.army = Army()
         self.current_gold = 0
         self._turn_income()
-        self.stat_values = Stats()
-        self.Upgrades = Upgrades{}
+        #self.stat_values = Stats()
+        self.Upgrades = Upgrades()
 
     def decrease_gold(self, value: int):
         self.current_gold -= value
