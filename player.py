@@ -9,9 +9,10 @@ class Player():
         self.all_equipment = Equipment()
         self.army = Army()
         self.current_gold = 0
-        self._turn_income()
         #self.stat_values = Stats()
         self.Upgrades = Upgrades()
+
+        self._turn_income()
 
     def decrease_gold(self, value: int):
         self.current_gold -= value
@@ -20,4 +21,5 @@ class Player():
         self.current_gold += value
 
     def _turn_income(self):
-        self.current_gold += self.army.size * 50
+        self.current_gold += self.army.untrained * 50
+        self.current_gold += self.army.workers * 120

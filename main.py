@@ -13,6 +13,7 @@ def main():
     income_tick = pygame.event.Event(42)
     pygame.mouse.set_cursor(*pygame.cursors.arrow)
     pygame.mouse.set_visible(True)
+    pygame.key.start_text_input()
     
 
     while running:
