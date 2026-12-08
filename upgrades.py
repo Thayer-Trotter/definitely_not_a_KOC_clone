@@ -2,10 +2,10 @@ from constants import SIEGE_WEAPONS, FORTIFICATIONS, SENTRY_TRAINING, SPY_TRAINI
 
 class Upgrades():
     def __init__(self):
-        self.siege_upgrade_level = 0
-        self.fortification_upgrade_level = 0
-        self.sentry_training_level = 0
-        self.spy_training_level = 0
+        self.siege_upgrade_level = 1
+        self.fortification_upgrade_level = 1
+        self.sentry_training_level = 1
+        self.spy_training_level = 1
         self.army_recruiting_level = 40
         self.current_siege_weapon = ""
         self.current_fortification = ""
@@ -29,8 +29,8 @@ class Upgrades():
         elif targeted_value == "recruit":
             self.army_recruiting_level += 1
 
-    def get_current_siege_weapon(self):
+    def _update_current_upgrades(self):
         self.current_siege_weapon = SIEGE_WEAPONS[self.siege_upgrade_level]
-    
-    def get_current_fortification(self):
         self.current_fortification = FORTIFICATIONS[self.fortification_upgrade_level]
+        self.current_sentry_training = SENTRY_TRAINING[self.sentry_training_level]
+        self.current_fortification = SPY_TRAINING[self.spy_training_level]

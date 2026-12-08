@@ -9,8 +9,11 @@ class Player():
         self.all_equipment = Equipment()
         self.army = Army()
         self.current_gold = 0
-        #self.stat_values = Stats()
-        self.Upgrades = Upgrades()
+        self.base_upgrades = Upgrades()
+        self.attack_power = 0
+        self.defense_power = 0
+        self.sentry_power = 0
+        self.spy_power = 0
 
         self._turn_income()
 
@@ -20,6 +23,14 @@ class Player():
     def increase_gold(self, value: int):
         self.current_gold += value
 
+    def _get_attack_value(self):
+        
+        
+
     def _turn_income(self):
         self.current_gold += self.army.untrained * 50
         self.current_gold += self.army.workers * 120
+        self.current_gold += self.army.attackers * 25
+        self.current_gold += self.army.defenders * 25
+        self.current_gold += self.army.sentries * 10
+        self.current_gold += self.army.spies * 10
