@@ -14,6 +14,7 @@ def main():
     pygame.mouse.set_cursor(*pygame.cursors.arrow)
     pygame.mouse.set_visible(True)
     pygame.key.start_text_input()
+    my_player = Player("Zembia")
     
 
     while running:
@@ -21,8 +22,8 @@ def main():
             if event.type == pygame.QUIT or event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
                 running = False
             if event.type == 42:
-                #TODO Setup
-                print("time for player income")
+                my_player._turn_income()
+                print(my_player.current_gold)
 
         screen.fill("black")
 

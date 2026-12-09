@@ -12,10 +12,7 @@ class Upgrades():
         self.current_sentry_training = ""
         self.current_spy_training = ""
 
-        self.get_current_siege_weapon()
-        self.get_current_fortification()
-        self.get_sentry_training()
-        self.get_current_spy_training()
+        self._update_current_upgrades()
 
     def upgrade_level(self, targeted_value: str):
         if targeted_value == "siege":
@@ -27,7 +24,7 @@ class Upgrades():
         elif targeted_value == "spy":
             self.spy_training_level += 1
         elif targeted_value == "recruit":
-            self.army_recruiting_level += 1
+            self.army_recruiting_level *= 2
 
     def _update_current_upgrades(self):
         self.current_siege_weapon = SIEGE_WEAPONS[self.siege_upgrade_level]

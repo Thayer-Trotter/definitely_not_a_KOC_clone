@@ -1,11 +1,39 @@
+from constants import BASE_UPGRADE_COST, BASE_RECRUITING_COST, MAX_UPGRADE_LEVEL, MAX_RECRUITING_LEVEL
 from equipment import Equipment
-from player import Player
-from upgrades import Upgrades
 
 class Store():
     def __init__(self):
-        self.Upgrades = Upgrades()
         self.item_list = Equipment()
+
+    def purchase_upgrade(self, purchaser, upgrade_type: str) -> int:
+        current_gold = purchaser.current_gold
+        upgrade_cost = BASE_UPGRADE_COST
+        is_level_maxed = False
+        
+        if upgrade_type == "seige":
+            upgrade_cost *= purchaser.base_upgrades.siege_upgrade_level
+            if self.base_upgrades.siege_upgrade_level == MAX_UPGRADE_LEVEL:
+                is_level_maxed = True
+        elif upgrade_type == "fortification":
+            upgrade_cost *= purchaser.base_upgrades.fortification_upgrade_level
+            if self.base_upgrades.fortification_upgrade_level == MAX_UPGRADE_LEVEL:
+                is_level_maxed = True
+        elif upgrade_type == "sentry":
+            upgrade_cost *= purchaser.base_upgrades.sentry_training_level
+            if self.base_upgrades.sentry_training_level == MAX_UPGRADE_LEVEL:
+                is_level_maxed = True
+        elif upgrade_type == "spy":
+            upgrade_cost *= purchaser.base_upgrades.spy_training_level
+            if self.base_upgrades.spy_training_level == MAX_UPGRADE_LEVEL:
+                is_level_maxed = True
+        elif upgrade_type == "recruit":
+            upgrade_cost = BASE_RECRUITING_COST * purchaser.base_upgrades.army_recruiting_level
+            if (self.base_upgrades.army_recruiting_level / 40) == MAX_RECRUITING_LEVEL:
+                is_level_maxed = True
+
+        if current_gold >= upgrade_cost:
+            purchaser.decrease_gold(upgrade_cost)
+            purchaser.base_upgrades.upgrade_level(upgrade_type)
 
     def purchase_item(self, purchaser, item_name: str, qty: int) -> int:
         # Check for item match on the tool lists

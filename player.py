@@ -1,6 +1,7 @@
 from armies import Army
 from equipment import Equipment
 from upgrades import Upgrades
+from store import Store
 
 class Player():
     def __init__(self, name):
@@ -14,6 +15,7 @@ class Player():
         self.defense_power = 0
         self.sentry_power = 0
         self.spy_power = 0
+        self.player_store = Store()
 
         self._turn_income()
 
@@ -22,10 +24,6 @@ class Player():
     
     def increase_gold(self, value: int):
         self.current_gold += value
-
-    def _get_attack_value(self):
-        
-        
 
     def _turn_income(self):
         self.current_gold += self.army.untrained * 50

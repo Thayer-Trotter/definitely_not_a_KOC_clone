@@ -1,5 +1,3 @@
-from player import Player
-
 class Army():
     def __init__(self):
         self.size = 40
@@ -10,15 +8,15 @@ class Army():
         self.spies = 0
         self.workers = 0
 
-    def train_troops(self, current_player, training_type: str, num_to_train: int) -> str:
-        current_gold = current_player.current_gold
+    def train_troops(self, current_player, training_type: str, num_to_train: int, current_gold) -> str:
         training_cost = num_to_train * 5
 
         if training_cost > current_gold:
             return "cannot afford to train this many"
-        elif self.size < num_to_train
+        elif self.untrained < num_to_train:
             return "not enough untrained troops"
         else:
+            current_player.decrease_gold(training_cost)
             if training_type == "attacker":
                 train_attackers(num_to_train)
             elif training_type == "defenders":
@@ -47,3 +45,7 @@ class Army():
     def train_spies(self, num_to_train: int):
         self.untrained -= num_to_train
         self.spies += num_to_train
+
+    def train_workers(self, num_to_train: int):
+        self.untrained -= num_to_train
+        self.workers += num_to_train

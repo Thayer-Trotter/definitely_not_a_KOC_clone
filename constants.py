@@ -61,17 +61,67 @@ SPY_TOOLS = {
 SIEGE_WEAPONS = {
     #key: Name
     1: "catapults",
-    2: "ballista",
+    2: "trebuchets",
     3: "battering_ram",
-    4: "tall_ladders",
-    5: ""
+    4: "ladders",
+    5: "",
+    6: "",
+    7: "",
+    8: "",
+    9: "",
+    10: "",
+    11: "",
+    12: "",
 }
 FORTIFICATIONS = {
     #key: Name
+    1: "fences",
+    2: "barricades",
+    3: "walls",
+    4: "portculous",
+    5: "",
+    6: "",
+    7: "",
+    8: "",
+    9: "",
+    10: "",
+    11: "",
+    12: "",
 }
 SENTRY_TRAINING = {
     #key: Name
+    1: "",
+    2: "",
+    3: "",
+    4: "",
+    5: "",
+    6: "",
+    7: "",
+    8: "",
+    9: "",
+    10: "",
+    11: "",
+    12: "",
 }
 SPY_TRAINING = {
     #key: Name
+    1: "",
+    2: "",
+    3: "",
+    4: "",
+    5: "",
+    6: "",
+    7: "",
+    8: "",
+    9: "",
+    10: "",
+    11: "",
+    12: "",
 }
+
+MAX_RECRUITING_LEVEL = 15
+MAX_UPGRADE_LEVEL = 12
+TRAINED_MODIFIER = 2
+UNTRAINED_MODIFIER = 1.2
+BASE_UPGRADE_COST = 20000
+BASE_RECRUITING_COST = 80000
