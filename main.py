@@ -30,6 +30,8 @@ def main():
         pygame.display.flip()
         clock.tick(60)
 
+
+    my_player._save_character(my_player.name)
     pygame.quit()
 
 if __name__ == "__main__":

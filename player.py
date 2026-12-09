@@ -32,3 +32,8 @@ class Player():
         self.current_gold += self.army.defenders * 25
         self.current_gold += self.army.sentries * 10
         self.current_gold += self.army.spies * 10
+
+    def _load_character(self, name):
+
+
+    def _save_character(self, name):
